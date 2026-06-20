@@ -64,13 +64,13 @@ const Footer = () => {
             </a>
           )}
         </div>
-        <div className="w-full bg-white dark:bg-slate-900 text-center text-xs text-white-500 py-2 shadow-inner mt-10">
+        <div className="w-full bg-glass rounded-2xl text-center text-xs text-white/50 py-3 mt-10">
           Desarrollado por David Ramírez — {config.nombreLocal} © {new Date().getFullYear()} ·{" "}
           <a
             href="https://wa.me/5493804201334"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-500 hover:underline mx-1"
+            className="text-naranja-400 hover:text-naranja-300 font-semibold hover:underline mx-1 transition-colors"
           >
             📞 WhatsApp
           </a>
@@ -79,7 +79,7 @@ const Footer = () => {
             href="https://www.instagram.com/davidramirez_651/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-pink-500 hover:underline mx-1"
+            className="text-pink-400 hover:text-pink-300 font-semibold hover:underline mx-1 transition-colors"
           >
             📷 Instagram
           </a>

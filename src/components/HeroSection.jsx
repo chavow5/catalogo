@@ -8,7 +8,7 @@ const HeroSection = () => {
     <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden pt-16">
 
       {/* fondo degradado animado */}
-      <div className="absolute inset-0 bg-gradient-to-b from-naranja-700/20 via-oscuro-900 to-oscuro-900" />
+      <div className="absolute inset-0 bg-gradient-to-b from-naranja-700/20 via-oscuro-900/50 to-transparent" />
 
       {/* círculos decorativos de fondo */}
       <div className="absolute top-10 left-10 w-72 h-72 bg-naranja-500/10 rounded-full blur-3xl" />

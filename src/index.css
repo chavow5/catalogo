@@ -18,6 +18,24 @@ body {
   background-color: #0f0a06;
   color: #fff;
   overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/imagenes/fondo.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.28; /* Se hizo un poco más clara */
+  filter: blur(1.5px); /* Un poco difuminada pero apenas */
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* scrollbar personalizado */
