@@ -169,13 +169,14 @@ export default [
         "disponible": true
       },
       {
+        // No esta disponible la de humitas
         "id": "emp-13",
         "nombre": "Humita",
         "descripcion": "Humita cremosa con choclo y queso",
         "precioBase": 2500,
         "emoji": "🥟",
         "imagen": "imagenes/productos/empanada.jpg",
-        "disponible": true
+        "disponible": false
       },
       {
         "id": "emp-14",
