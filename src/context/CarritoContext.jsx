@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback } from "react"
 import { config } from "../config/local"
-import { categorias } from "../data/productos"
+import { useCatalog } from "./useCatalog"
 import { CarritoContext } from "./useCarrito"
 
 // Contexto global del carrito de compras
@@ -10,6 +10,7 @@ import { CarritoContext } from "./useCarrito"
 // aplicar promociones automáticas y generar el pedido por WhatsApp.
 
 export function CarritoProvider({ children }) {
+  const { categorias } = useCatalog()
   const [items, setItems] = useState([])
   const [carritoAbierto, setCarritoAbierto] = useState(false)
 

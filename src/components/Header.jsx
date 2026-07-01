@@ -1,11 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion"
-import { FiShoppingBag } from "react-icons/fi"
+import { FiShoppingBag, FiSettings, FiUnlock } from "react-icons/fi"
 import { useCarrito } from "../context/useCarrito"
 import { config } from "../config/local"
 
 //header
 
-const Header = () => {
+const Header = ({ onAdminClick, isAdminActive }) => {
   const { cantidadTotal, setCarritoAbierto } = useCarrito()
 
   return (
@@ -27,13 +27,31 @@ const Header = () => {
           </span>
         </div>
 
-        {/* botón del carrito con badge */}
-        <button
-          onClick={() => setCarritoAbierto(true)}
-          className="relative p-2 rounded-xl bg-glass hover:bg-naranja-500/10 transition-all duration-200"
-          aria-label="Abrir carrito"
-        >
-          <FiShoppingBag className="text-2xl text-naranja-400" />
+        {/* botones de acción */}
+        <div className="flex items-center gap-3">
+          {/* botón admin */}
+          {onAdminClick && (
+            <button
+              onClick={onAdminClick}
+              className={`p-2 rounded-xl bg-glass transition-all duration-200 border
+                ${isAdminActive
+                  ? "border-naranja-500 text-naranja-400 bg-naranja-500/10"
+                  : "border-white/5 hover:border-naranja-500/30 text-white/50 hover:text-white"
+                }`}
+              aria-label="Administración"
+              title={isAdminActive ? "Volver a la Tienda" : "Administrar Catálogo"}
+            >
+              {isAdminActive ? <FiUnlock className="text-lg" /> : <FiSettings className="text-lg" />}
+            </button>
+          )}
+
+          {/* botón del carrito con badge */}
+          <button
+            onClick={() => setCarritoAbierto(true)}
+            className="relative p-2 rounded-xl bg-glass hover:bg-naranja-500/10 transition-all duration-200"
+            aria-label="Abrir carrito"
+          >
+            <FiShoppingBag className="text-2xl text-naranja-400" />
 
           {/* badge cantidad */}
           <AnimatePresence>
@@ -51,6 +69,7 @@ const Header = () => {
             )}
           </AnimatePresence>
         </button>
+      </div>
 
       </div>
     </header>

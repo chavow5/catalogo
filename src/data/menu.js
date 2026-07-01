@@ -263,7 +263,7 @@ export default [
         "disponible": true
       },
       {
-        "id": "beb-04",
+        "id": "beb-04b",
         "nombre": "Pepsi Black 1.5lt",
         "descripcion": "Pepsi Black 1.5 litros",
         "precioBase": 1,

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { FiX, FiPlus, FiMinus, FiShoppingBag } from "react-icons/fi"
 import { useCarrito } from "../context/useCarrito"
-import { categorias } from "../data/productos"
+import { useCatalog } from "../context/useCatalog"
 import toast from "react-hot-toast"
 
 /*armar los combos
@@ -17,6 +17,7 @@ Props:
 */
 
 const ComboBuilderModal = ({ productoCombo, categoriaId, onClose }) => {
+  const { categorias } = useCatalog()
   const { agregarItem } = useCarrito()
   const [selecciones, setSelecciones] = useState({})
 

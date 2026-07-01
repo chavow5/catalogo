@@ -3,6 +3,7 @@
 export const config = {
   whatsapp: import.meta.env.VITE_WHATSAPP_NUMERO || "3804201334",
   nombreLocal: import.meta.env.VITE_NOMBRE_LOCAL || "La Huella",
+  adminPassword: import.meta.env.VITE_ADMIN_PASSWORD || "admin123",
   descripcion: import.meta.env.VITE_DESCRIPCION_LOCAL || "Especialistas en sabor",
   eslogan: import.meta.env.VITE_ESLOGAN || "El sabor que te marca",
   direccion: import.meta.env.VITE_DIRECCION || "",
