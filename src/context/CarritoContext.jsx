@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback } from "react"
 import { config } from "../config/local"
-import { categorias } from "../data/productos"
+import { useCatalogo } from "./CatalogoContext"
 import { CarritoContext } from "./useCarrito"
 
 // Contexto global del carrito de compras
@@ -12,6 +12,16 @@ import { CarritoContext } from "./useCarrito"
 export function CarritoProvider({ children }) {
   const [items, setItems] = useState([])
   const [carritoAbierto, setCarritoAbierto] = useState(false)
+
+  let categoriasActuales = []
+  try {
+    const catalogo = useCatalogo()
+    if (catalogo?.categorias) {
+      categoriasActuales = catalogo.categorias
+    }
+  } catch {
+    categoriasActuales = []
+  }
 
   const agregarItem = useCallback((producto, cantidad = 1, variante = null) => {
     setItems((prev) => {
@@ -110,21 +120,30 @@ export function CarritoProvider({ children }) {
     mensaje += "\n--- *DETALLE* ---\n\n"
 
     // Iteramos por las categorías oficiales para mantener el orden y agrupar visualmente
-    categorias.forEach((cat) => {
-      // Filtramos items del carrito que pertenecen a esta categoría
-      const itemsCat = items.filter((i) => i.categoriaId === cat.id)
+    if (categoriasActuales && categoriasActuales.length > 0) {
+      categoriasActuales.forEach((cat) => {
+        // Filtramos items del carrito que pertenecen a esta categoría
+        const itemsCat = items.filter((i) => i.categoriaId === cat.id)
 
-      if (itemsCat.length > 0) {
-        mensaje += `${cat.emoji} *${cat.nombre}:*\n`
+        if (itemsCat.length > 0) {
+          mensaje += `${cat.emoji} *${cat.nombre}:*\n`
 
-        itemsCat.forEach((item) => {
-          const subtotalItem = item.precio * item.cantidad
-          const varianteStr = item.variante ? ` (${item.variante})` : ""
-          mensaje += `  • ${item.nombre}${varianteStr} x${item.cantidad} → $${subtotalItem.toLocaleString("es-AR")}\n`
-        })
-        mensaje += "\n"
-      }
-    })
+          itemsCat.forEach((item) => {
+            const subtotalItem = item.precio * item.cantidad
+            const varianteStr = item.variante ? ` (${item.variante})` : ""
+            mensaje += `  • ${item.nombre}${varianteStr} x${item.cantidad} → $${subtotalItem.toLocaleString("es-AR")}\n`
+          })
+          mensaje += "\n"
+        }
+      })
+    } else {
+      items.forEach((item) => {
+        const subtotalItem = item.precio * item.cantidad
+        const varianteStr = item.variante ? ` (${item.variante})` : ""
+        mensaje += `  • ${item.nombre}${varianteStr} x${item.cantidad} → $${subtotalItem.toLocaleString("es-AR")}\n`
+      })
+      mensaje += "\n"
+    }
 
     if (infoPromoActivada && infoPromoActivada.descuento > 0) {
       mensaje += `✨ *${infoPromoActivada.nombre} (${infoPromoActivada.unidades}u): -$${infoPromoActivada.descuento.toLocaleString("es-AR")}*\n\n`
@@ -141,7 +160,7 @@ export function CarritoProvider({ children }) {
     }
 
     return mensaje
-  }, [items, total, infoPromoActivada])
+  }, [items, total, infoPromoActivada, categoriasActuales])
 
   const pedirPorWhatsapp = useCallback((datosUsuario) => {
     const mensaje = generarMensajeWsp(datosUsuario)

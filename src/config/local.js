@@ -9,6 +9,10 @@ export const config = {
   horario: import.meta.env.VITE_HORARIO || "Mar a Dom · 12:00 - 23:00",
   instagram: import.meta.env.VITE_INSTAGRAM || "",
 
+  // URL pública del CSV de Google Sheets (Archivo > Compartir > Publicar en la web > formato CSV)
+  sheetsUrl: import.meta.env.VITE_SHEETS_CSV_URL || "",
+  sheetsUrl: import.meta.env.VITE_SHEETS_CSV_URL || "https://docs.google.com/spreadsheets/d/e/2PACX-1vQSKz38vSJAJx_4hwNbzUrHv9m02W7L5Lpq1mKn9bKqVot67gNK3pJ7X-Tarky4hKIwjDU6xO8ImGoH/pub?output=csv",
+
   // Promociones configurables del local
   // true = activa el descuento automático agrupando múltiplos de la cantidad mínima
 
