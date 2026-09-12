@@ -7,17 +7,17 @@ import { config } from "../config/local"
 
 const Footer = () => {
   return (
-    <footer className="border-t border-white/5 mt-16 py-10 px-4">
+    <footer className="border-t border-naranja-700/20 mt-16 py-10 px-4">
       <div className="max-w-4xl mx-auto">
 
         {/* logo + slogan */}
         <div className="flex flex-col items-center text-center gap-2 mb-8">
           <img
-            src="/imagenes/logo/logo-lahuella.png"
+            src={config.logo || "/imagenes/logo/logo-lahuella.png"}
             alt={`Logo de ${config.nombreLocal}`}
-            className="w-10 h-10 object-contain rounded-full"
+            className="w-10 h-10 object-contain"
             onError={(e) => {
-              e.target.style.display = 'none';
+              e.currentTarget.style.display = 'none';
             }}
           />
           <span className="text-xl font-bold text-gradient">{config.nombreLocal}</span>
@@ -27,29 +27,33 @@ const Footer = () => {
         {/* info del local */}
         <div className="flex flex-wrap justify-center gap-6 text-white/50 text-sm mb-8">
           {/* horario */}
-          <div className="flex items-center gap-1.5">
-            <FiClock className="text-naranja-400 shrink-0" />
-            <span>{config.horario}</span>
-          </div>
+          {config.horario && (
+            <div className="flex items-center gap-1.5">
+              <FiClock className="text-white/70 shrink-0" />
+              <span>{config.horario}</span>
+            </div>
+          )}
 
           {/* dirección */}
           {config.direccion && (
             <div className="flex items-center gap-1.5">
-              <FiMapPin className="text-naranja-400 shrink-0" />
+              <FiMapPin className="text-white/70 shrink-0" />
               <span>{config.direccion}</span>
             </div>
           )}
 
           {/* WhatsApp */}
-          <a
-            href={`https://wa.me/${config.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-green-400 transition-colors"
-          >
-            <FaWhatsapp className="text-green-400 shrink-0" />
-            <span>{config.whatsapp}</span>
-          </a>
+          {config.whatsapp && (
+            <a
+              href={`https://wa.me/${config.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-green-400 transition-colors"
+            >
+              <FaWhatsapp className="text-green-400 shrink-0" />
+              <span>{config.whatsapp}</span>
+            </a>
+          )}
 
           {/* Instagram */}
           {config.instagram && (

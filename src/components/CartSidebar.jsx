@@ -2,6 +2,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { FiX, FiTrash2, FiPlus, FiMinus } from "react-icons/fi"
 import { FaWhatsapp } from "react-icons/fa"
+import toast from "react-hot-toast"
 import { useCarrito } from "../context/useCarrito"
 import OrderDetailsModal from "./OrderDetailsModal"
 
@@ -37,6 +38,7 @@ const CartSidebar = () => {
     pedirPorWhatsapp(datosUsuario)
     setMostrarModalDetalles(false)
     setCarritoAbierto(false)
+    toast.success("¡Pedido registrado! Abriendo WhatsApp...")
   }
 
   return (
@@ -61,10 +63,10 @@ const CartSidebar = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-full max-w-sm bg-oscuro-800 border-l border-naranja-500/20 z-50 flex flex-col"
+              className="fixed top-0 right-0 h-full w-full max-w-sm bg-oscuro-900 border-l border-naranja-700/30 z-50 flex flex-col"
             >
               {/* header del carrito */}
-              <div className="flex items-center justify-between p-4 border-b border-white/5">
+              <div className="flex items-center justify-between p-4 border-b border-naranja-700/20">
                 <h2 className="text-xl font-bold text-white">🛒 Tu Pedido</h2>
                 <button
                   onClick={() => setCarritoAbierto(false)}
@@ -81,7 +83,7 @@ const CartSidebar = () => {
                   // carrito vacío
                   <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
                     <span className="text-6xl">🛒</span>
-                    <p className="text-white/40 text-sm">Todavía no agregaste nada.<br />¡Elegí algo rico!<br />¿Que estas esperando?</p>
+                    <p className="text-white/40 text-sm">Todavía no agregaste ningún producto.<br />¡Explorá el catálogo y armá tu pedido!</p>
                   </div>
                 ) : (
                   <AnimatePresence>
@@ -107,9 +109,14 @@ const CartSidebar = () => {
                               <p className="text-white/40 text-xs capitalize">{item.variante}</p>
                             )}
                             <div className="flex items-center gap-2 mt-0.5">
-                              <p className="text-naranja-400 text-sm font-bold">
+                              <p className="text-white font-bold text-sm">
                                 ${subtotal.toLocaleString("es-AR")}
                               </p>
+                              {item.stock !== undefined && item.cantidad >= item.stock && (
+                                <span className="text-[10px] text-amber-400/90 font-medium bg-amber-500/10 px-1.5 py-0.5 rounded">
+                                  Máx. stock
+                                </span>
+                              )}
                             </div>
                           </div>
 
@@ -127,7 +134,8 @@ const CartSidebar = () => {
                             </span>
                             <button
                               onClick={() => cambiarCantidad(item.clave, item.cantidad + 1)}
-                              className="text-white/60 hover:text-white p-0.5"
+                              disabled={item.stock !== undefined && item.cantidad >= item.stock}
+                              className="text-white/60 hover:text-white p-0.5 disabled:opacity-20 disabled:cursor-not-allowed"
                               aria-label="Aumentar cantidad"
                             >
                               <FiPlus size={12} />
@@ -151,7 +159,7 @@ const CartSidebar = () => {
 
               {/* footer del carrito */}
               {items.length > 0 && (
-                <div className="p-4 border-t border-white/5 space-y-3">
+                <div className="p-4 border-t border-naranja-700/20 space-y-3">
                   {/* total y descuentos */}
                   <div className="flex flex-col gap-1 mb-2">
                     {infoPromoActivada && infoPromoActivada.descuento > 0 && (

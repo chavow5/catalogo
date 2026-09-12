@@ -1,20 +1,11 @@
-import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { FiClock, FiPercent } from "react-icons/fi"
+import { config } from "../config/local"
 
 const BannerHotSale = () => {
-  const [mostrar, setMostrar] = useState(false);
+  const hotSale = config.hotSale;
 
-  useEffect(() => {
-    // La promo es válida hasta el miércoles (miércoles 13 inclusive). 
-    // Por lo tanto, vence el jueves 14 a las 00:00.
-    const limiteHotSale = new Date("2026-05-14T00:00:00-03:00");
-    if (new Date() < limiteHotSale) {
-      setMostrar(true);
-    }
-  }, []);
-
-  if (!mostrar) return null;
+  if (!hotSale?.activo) return null;
 
   return (
     <AnimatePresence>
@@ -36,16 +27,18 @@ const BannerHotSale = () => {
           
           <div className="text-center md:text-left flex-1 relative z-10">
             <h3 className="text-white font-black text-xl mb-1 uppercase tracking-wider drop-shadow-md flex items-center justify-center md:justify-start gap-2">
-              🔥 HOT SALE HASTA EL MIÉRCOLES 🔥
+              🔥 {hotSale.titulo || "OFERTA POR TIEMPO LIMITADO"} 🔥
             </h3>
             <p className="text-white/90 text-sm md:text-base font-medium leading-relaxed">
-              Llevate <span className="font-bold text-yellow-300">1 Docena de Empanadas a solo $17.000</span>. ¡Elegí tus sabores favoritos antes de que termine!
+              {hotSale.descripcion || "Aprovechá nuestras promociones exclusivas."}
             </p>
           </div>
           
           <div className="shrink-0 flex items-center gap-2 bg-black/20 px-4 py-2 rounded-full border border-black/10">
              <FiClock className="text-yellow-300 animate-pulse" />
-             <span className="text-white font-bold text-sm tracking-wide">TIEMPO LIMITADO</span>
+             <span className="text-white font-bold text-sm tracking-wide">
+               {hotSale.etiqueta || "TIEMPO LIMITADO"}
+             </span>
           </div>
         </motion.div>
       </div>
