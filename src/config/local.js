@@ -48,11 +48,12 @@ export const config = {
   // Promociones por cantidad configurables del local
   // true = activa el descuento automático agrupando múltiplos de la cantidad mínima
   promociones: {
-    activa: false, // Cambiar a true para activar la promoción automática
-    categoriaId: "cat-productos", // ID de la categoría a la que aplica
-    cantidadMinima: 6, // Cantidad mínima para aplicar el descuento (ej: media docena, pack)
-    precioPromocionalUnitario: 1000, // Precio por unidad al comprar la cantidad mínima o múltiplo
-    nombrePromoMostrado: "Precio Promo" // Nombre visible en el ticket/carrito
+    activa: true,
+    categoriaId: "",
+    categoriaNombre: "Empanadas",
+    cantidadMinima: 6,
+    precioPromocionalUnitario: 2000,
+    nombrePromoMostrado: "Promo empanadas"
   },
 
   // Banner Hot Sale / Oferta destacada temporal

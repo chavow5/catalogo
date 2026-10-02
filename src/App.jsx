@@ -77,6 +77,14 @@ function AppContent() {
   }, [categoriaActivaId])
 
   const categoriaActiva = categoriasExtendidas.find((c) => c.id === categoriaActivaId)
+  const promocionEmpanadas = config.promociones
+  const normalizarNombre = (nombre = "") =>
+    nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase()
+  const mostrarAvisoPromocion =
+    promocionEmpanadas?.activa &&
+    categoriaActiva?.id !== "cat-todos" &&
+    normalizarNombre(categoriaActiva?.nombre) ===
+      normalizarNombre(promocionEmpanadas.categoriaNombre)
 
   const productosRender = () => {
     if (!categoriaActiva) return []
@@ -211,6 +219,21 @@ function AppContent() {
                           <p className="text-white/40 text-sm mt-1">
                             {categoriaActiva.descripcion}
                           </p>
+                        )}
+                        {mostrarAvisoPromocion && (
+                          <div className="mt-3 inline-flex max-w-full items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-amber-100 shadow-sm">
+                            <span className="shrink-0" aria-hidden="true">🏷️</span>
+                            <p className="text-xs sm:text-sm leading-relaxed">
+                              Elegí media docena ({promocionEmpanadas.cantidadMinima}) o una docena ({promocionEmpanadas.cantidadMinima * 2}) y se aplica automáticamente el precio promocional: ${(
+                                promocionEmpanadas.cantidadMinima *
+                                promocionEmpanadas.precioPromocionalUnitario
+                              ).toLocaleString("es-AR")} la media y ${(
+                                promocionEmpanadas.cantidadMinima *
+                                2 *
+                                promocionEmpanadas.precioPromocionalUnitario
+                              ).toLocaleString("es-AR")} la docena.
+                            </p>
+                          </div>
                         )}
                       </div>
 

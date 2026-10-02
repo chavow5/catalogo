@@ -96,7 +96,16 @@ export function CarritoProvider({ children }) {
   const pConf = config.promociones
   if (pConf?.activa) {
     // Buscar cuántos items sueltos hay en el carrito de la categoría promocionada
-    const itemsPromo = items.filter((i) => i.categoriaId === pConf.categoriaId && i.tipo !== "combo")
+    const normalizarNombre = (nombre = "") =>
+      nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase()
+    const categoriaPromo = normalizarNombre(pConf.categoriaNombre)
+    const itemsPromo = items.filter((item) => {
+      if (item.tipo === "combo") return false
+      if (pConf.categoriaId && item.categoriaId === pConf.categoriaId) return true
+
+      const categoriaItem = categoriasActuales.find((categoria) => categoria.id === item.categoriaId)
+      return categoriaPromo && normalizarNombre(categoriaItem?.nombre) === categoriaPromo
+    })
     const cantidadTotalEnPromo = itemsPromo.reduce((acc, i) => acc + i.cantidad, 0)
 
     const cantPromos = Math.floor(cantidadTotalEnPromo / pConf.cantidadMinima)
@@ -120,12 +129,14 @@ export function CarritoProvider({ children }) {
 
       // Nuevo precio basado en promo
       const precioConPromo = cantPromos * (pConf.cantidadMinima * pConf.precioPromocionalUnitario)
-      descuentoGeneral = precioTotalOriginal - precioConPromo
+      descuentoGeneral = Math.max(0, precioTotalOriginal - precioConPromo)
 
-      infoPromoActivada = {
-        nombre: pConf.nombrePromoMostrado,
-        unidades: unidadesEnPromo,
-        descuento: descuentoGeneral
+      if (descuentoGeneral > 0) {
+        infoPromoActivada = {
+          nombre: pConf.nombrePromoMostrado,
+          unidades: unidadesEnPromo,
+          descuento: descuentoGeneral
+        }
       }
     }
   }
