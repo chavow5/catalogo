@@ -189,7 +189,14 @@ export const ProductCard = ({ producto, categoriaId }) => {
           <span className="text-3xl shrink-0 mt-0.5">{producto.emoji}</span>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-bold text-white text-base leading-tight">{producto.nombre}</h3>
+              <h3 className="font-bold text-white text-base leading-tight">
+                {producto.nombre?.replace(/\s*(\(.*\))$/, "")}
+                {producto.nombre?.match(/(\(.*\))$/) && (
+                  <span className="block text-xs font-normal text-dorado-200/70 mt-0.5">
+                    {producto.nombre.match(/(\(.*\))$/)[1]}
+                  </span>
+                )}
+              </h3>
 
               {tieneStock && !sinStock && (
                 <span className="text-[10px] bg-white/10 text-dorado-300/90 border border-white/10 px-2 py-0.5 rounded-full font-medium shrink-0">
@@ -235,11 +242,11 @@ export const ProductCard = ({ producto, categoriaId }) => {
       </div>
 
       {/* Footer: Precio y Controles */}
-      <div className="flex items-center justify-between border-t border-naranja-700/20 pt-3 mt-auto gap-2">
+      <div className="flex flex-wrap items-center justify-between border-t border-naranja-700/20 pt-3 mt-auto gap-2">
 
         {/* Precio */}
-        <div className="shrink-0 flex items-baseline gap-1">
-          <span className="text-naranja-400 font-bold text-lg drop-shadow-sm whitespace-nowrap">
+        <div className="shrink-0 flex items-baseline gap-0.5">
+          <span className="text-naranja-400 font-bold text-base sm:text-[17px] drop-shadow-sm whitespace-nowrap">
             ${precioActual?.toLocaleString("es-AR")}
           </span>
           {!tieneVariantes && (
@@ -250,7 +257,7 @@ export const ProductCard = ({ producto, categoriaId }) => {
         </div>
 
         {/* Controles: Cantidad (+/-) y botón Agregar */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
           {!tieneVariantes && !esCombo && !sinStock && !ultimaUnidad && (
             <div className="flex items-center bg-oscuro-700/90 rounded-lg px-1 py-0.5 border border-white/5">
               <button
@@ -261,7 +268,7 @@ export const ProductCard = ({ producto, categoriaId }) => {
               >
                 <FiMinus size={13} />
               </button>
-              <span className="text-white text-xs sm:text-sm min-w-[1.25rem] text-center font-bold">{cantidad}</span>
+              <span className="text-white text-xs min-w-[1.1rem] text-center font-bold">{cantidad}</span>
               <button
                 type="button"
                 onClick={() => setCantidad((q) => Math.min(stockMaximo, q + 1))}
@@ -278,10 +285,10 @@ export const ProductCard = ({ producto, categoriaId }) => {
             whileTap={!sinStock ? { scale: 0.95 } : {}}
             onClick={handleAgregar}
             disabled={sinStock}
-            className={`flex items-center gap-1 text-xs sm:text-sm py-2 px-3 rounded-xl font-bold transition-all shrink-0 ${
+            className={`flex items-center justify-center gap-1 text-xs py-2 px-3 rounded-xl font-bold transition-all shrink-0 whitespace-nowrap ${
               sinStock
                 ? "bg-white/10 text-white/40 cursor-not-allowed"
-                : "btn-naranja shadow-sm"
+                : esCombo ? "btn-naranja shadow-sm" : "btn-verde shadow-sm"
             }`}
           >
             {sinStock ? (

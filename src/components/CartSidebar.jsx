@@ -84,6 +84,12 @@ const CartSidebar = () => {
                   <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
                     <span className="text-6xl">🛒</span>
                     <p className="text-white/40 text-sm">Todavía no agregaste ningún producto.<br />¡Explorá el catálogo y armá tu pedido!</p>
+                    <button
+                      onClick={() => setCarritoAbierto(false)}
+                      className="mt-2 px-5 py-2.5 rounded-xl bg-naranja-500/20 hover:bg-naranja-500/30 border border-naranja-500/40 text-dorado-300 font-semibold text-sm transition-all duration-200"
+                    >
+                      Seguir pidiendo
+                    </button>
                   </div>
                 ) : (
                   <AnimatePresence>
@@ -187,6 +193,15 @@ const CartSidebar = () => {
                     <FaWhatsapp size={20} />
                     Hacer pedido por WhatsApp
                   </motion.button>
+
+                  {/* seguir pidiendo */}
+                  <button
+                    onClick={() => setCarritoAbierto(false)}
+                    className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-naranja-500/30 text-dorado-200 hover:text-white font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-1.5"
+                  >
+                    <FiPlus size={15} />
+                    <span>Seguir pidiendo</span>
+                  </button>
 
                   {/* vaciar carrito */}
                   <button

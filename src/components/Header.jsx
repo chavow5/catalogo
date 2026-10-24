@@ -30,10 +30,13 @@ const Header = () => {
         {/* botón del carrito con badge */}
         <button
           onClick={() => setCarritoAbierto(true)}
-          className="relative p-2 rounded-xl bg-glass hover:bg-naranja-500/15 border border-naranja-500/20 transition-all duration-200"
+          className="relative px-3.5 py-2 rounded-xl bg-glass hover:bg-naranja-500/15 border border-naranja-500/30 transition-all duration-200 flex items-center gap-2"
           aria-label="Abrir carrito"
         >
-          <FiShoppingBag className="text-2xl text-dorado-300" />
+          <FiShoppingBag className="text-xl text-dorado-300 shrink-0" />
+          <span className="text-xs sm:text-sm font-bold text-dorado-300 whitespace-nowrap">
+            Ver pedido
+          </span>
 
           {/* badge cantidad */}
           <AnimatePresence>

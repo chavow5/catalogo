@@ -211,9 +211,14 @@ function AppContent() {
                     {/* Cabecera dinámica de la categoría */}
                     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                       <div>
-                        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                        <h2 className="text-2xl font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span>{categoriaActiva.emoji}</span>
-                          <span>{categoriaActiva.nombre}</span>
+                          <span>{categoriaActiva.nombre?.replace(/\s*(\(.*\))$/, "")}</span>
+                          {categoriaActiva.nombre?.match(/(\(.*\))$/) && (
+                            <span className="block w-full text-sm font-normal text-dorado-200/70 -mt-1 ml-8">
+                              {categoriaActiva.nombre.match(/(\(.*\))$/)[1]}
+                            </span>
+                          )}
                         </h2>
                         {categoriaActiva.descripcion && (
                           <p className="text-white/40 text-sm mt-1">

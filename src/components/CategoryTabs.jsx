@@ -20,6 +20,9 @@ const CategoryTabs = ({ categorias, categoriaActivaId, setCategoriaActivaId }) =
 
         {categorias.map((cat) => {
           const activo = categoriaActivaId === cat.id
+          const matchParentesis = cat.nombre?.match(/^(.*?)\s*(\(.*\))$/)
+          const tituloPrincipal = matchParentesis ? matchParentesis[1] : cat.nombre
+          const subtituloParentesis = matchParentesis ? matchParentesis[2] : null
           return (
             <button
               key={cat.id}
@@ -36,9 +39,10 @@ const CategoryTabs = ({ categorias, categoriaActivaId, setCategoriaActivaId }) =
               )}
 
               {/* texto del tab */}
-              <span className={`relative z-10 flex items-center gap-1.5 transition-colors ${activo ? "text-dorado-300 font-bold" : "text-dorado-200/60 hover:text-white"}`}>
-                <span>{cat.emoji}</span>
-                <span>{cat.nombre}</span>
+              <span className={`relative z-10 flex flex-col items-center justify-center leading-tight transition-colors ${activo ? "text-dorado-300 font-bold" : "text-dorado-200/60 hover:text-white"}`}>
+                <span className="flex items-center gap-1.5"><span>{cat.emoji}</span><span>{tituloPrincipal}</span></span>
+                {subtituloParentesis && <span className="text-[10px] md:text-xs font-normal opacity-80 mt-0.5">{subtituloParentesis}</span>}
+
               </span>
             </button>
           )

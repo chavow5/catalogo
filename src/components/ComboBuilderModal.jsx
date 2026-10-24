@@ -17,7 +17,7 @@ Props:
 */
 
 const ComboBuilderModal = ({ productoCombo, categoriaId, onClose }) => {
-  const { agregarItem } = useCarrito()
+  const { agregarItem, setCarritoAbierto } = useCarrito()
   const { categorias } = useCatalogo()
   const [selecciones, setSelecciones] = useState({})
 
@@ -81,6 +81,7 @@ const ComboBuilderModal = ({ productoCombo, categoriaId, onClose }) => {
     agregarItem(itemEnCarrito, 1, detalles)
     toast.success(`${productoCombo.emoji} ¡${productoCombo.nombre} agregado!`)
     onClose()
+    setCarritoAbierto(true)
   }
 
   return createPortal(
@@ -173,7 +174,7 @@ const ComboBuilderModal = ({ productoCombo, categoriaId, onClose }) => {
             disabled={!completado}
             className={`w-full py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all
               ${completado
-                ? "bg-gradient-to-r from-naranja-500 via-naranja-600 to-naranja-700 hover:from-naranja-400 hover:to-naranja-600 text-dorado-300 shadow-lg shadow-naranja-500/30"
+                ? "bg-green-600 hover:bg-green-500 text-white shadow-[0_0_20px_rgba(34,197,94,0.4)]"
                 : "bg-white/10 text-white/40 cursor-not-allowed"
               }`}
           >
