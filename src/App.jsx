@@ -68,6 +68,8 @@ function AppContent() {
       if (!categoriaActivaId || !categoriasExtendidas.some((c) => c.id === categoriaActivaId)) {
         setCategoriaActivaId(categoriasExtendidas[0].id)
       }
+    } else {
+      setCategoriaActivaId(null)
     }
   }, [categoriasExtendidas, categoriaActivaId])
 
@@ -86,16 +88,30 @@ function AppContent() {
     normalizarNombre(categoriaActiva?.nombre) ===
       normalizarNombre(promocionEmpanadas.categoriaNombre)
 
-  const productosRender = () => {
-    if (!categoriaActiva) return []
-    const prods = categoriaActiva.productos.filter((p) => p.disponible)
+  const productosDisponibles = categoriaActiva
+    ? categoriaActiva.productos.filter((p) => p.disponible)
+    : []
 
-    if (categoriaActiva.filtros && filtroActivo !== "todas") {
-      return prods.filter((p) => p.etiquetaFiltro === filtroActivo)
-    }
+  const filtrosDisponibles = categoriaActiva?.filtros
+    ? categoriaActiva.filtros.filter(
+        (f) =>
+          f.id === "todas" ||
+          productosDisponibles.some((p) => p.etiquetaFiltro === f.id)
+      )
+    : []
 
-    return prods
-  }
+  const mostrarFiltros = filtrosDisponibles.some((f) => f.id !== "todas")
+  const filtroEfectivo =
+    mostrarFiltros &&
+    filtroActivo !== "todas" &&
+    filtrosDisponibles.some((f) => f.id === filtroActivo)
+      ? filtroActivo
+      : "todas"
+
+  const productosVisibles =
+    filtroEfectivo !== "todas"
+      ? productosDisponibles.filter((p) => p.etiquetaFiltro === filtroEfectivo)
+      : productosDisponibles
 
   return (
     <>
@@ -200,7 +216,7 @@ function AppContent() {
               />
 
               <AnimatePresence mode="wait">
-                {categoriaActiva && (
+                {categoriaActiva && productosVisibles.length > 0 && (
                   <motion.div
                     key={categoriaActiva.id}
                     initial={{ opacity: 0, x: 20 }}
@@ -242,16 +258,16 @@ function AppContent() {
                         )}
                       </div>
 
-                      {/* Renderizar Filtros si la categoría los provee */}
-                      {categoriaActiva.filtros && categoriaActiva.filtros.length > 0 && (
+                      {/* Renderizar Filtros si la categoría los provee y tienen productos disponibles */}
+                      {mostrarFiltros && (
                         <div className="flex gap-2">
-                          {categoriaActiva.filtros.map((f) => (
+                          {filtrosDisponibles.map((f) => (
                             <button
                               key={f.id}
                               onClick={() => setFiltroActivo(f.id)}
                               className={`px-3 py-1 rounded-full text-xs font-semibold scrollbar-hide whitespace-nowrap transition-all duration-200 border
                                 ${
-                                  filtroActivo === f.id
+                                  filtroEfectivo === f.id
                                     ? "bg-gradient-to-r from-naranja-500 to-naranja-600 border-naranja-500 text-dorado-300 font-bold shadow-md shadow-naranja-500/20"
                                     : "border-white/10 text-white/50 hover:border-naranja-500/30"
                                 }`}
@@ -270,19 +286,13 @@ function AppContent() {
                       animate="visible"
                       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
                     >
-                      {productosRender().map((producto) => (
+                      {productosVisibles.map((producto) => (
                         <ProductCard
                           key={producto.id}
                           producto={producto}
                           categoriaId={producto.categoriaOriginalId || categoriaActiva.id}
                         />
                       ))}
-
-                      {productosRender().length === 0 && (
-                        <div className="col-span-full text-center py-10 text-white/30">
-                          No hay productos disponibles en esta sección actualmente.
-                        </div>
-                      )}
                     </motion.div>
                   </motion.div>
                 )}

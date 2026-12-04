@@ -42,15 +42,24 @@ export function CatalogoProvider({ children }) {
 
   const categoriasExtendidas = useMemo(() => {
     if (!categorias || categorias.length === 0) return [];
+
+    const categoriasConProductos = categorias.filter((c) =>
+      c.productos?.some((p) => p.disponible)
+    );
+
+    if (categoriasConProductos.length === 0) return [];
+
     return [
-      ...categorias,
+      ...categoriasConProductos,
       {
         id: "cat-todos",
         nombre: "Todos",
         emoji: "🌟",
         descripcion: "Todo nuestro menú en un solo lugar",
-        productos: categorias.flatMap((c) =>
-          c.productos.map((p) => ({ ...p, categoriaOriginalId: c.id }))
+        productos: categoriasConProductos.flatMap((c) =>
+          c.productos
+            .filter((p) => p.disponible)
+            .map((p) => ({ ...p, categoriaOriginalId: c.id }))
         ),
       },
     ];
